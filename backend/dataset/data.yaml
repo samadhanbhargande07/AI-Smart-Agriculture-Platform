@@ -1,0 +1,13 @@
+path: C:/Users/mohin/Desktop/ASAP/backend/dataset
+
+train: train/images
+val: valid/images
+
+names:
+  0: Apple Scab
+  1: Apple Black Rot
+  2: Apple Cedar Rust
+  3: Healthy Apple
+  4: Tomato Early Blight
+  5: Tomato Late Blight
+  6: Healthy Tomato

@@ -1,0 +1,120 @@
+/* ==================================
+        GLOBAL CSS
+================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    width:100%;
+    min-height:100%;
+    scroll-behavior:smooth;
+}
+
+body{
+    width:100%;
+    min-height:100vh;
+
+    font-family:'Poppins',sans-serif;
+
+    overflow-x:hidden;
+    overflow-y:auto;
+
+    background:#eef8ee;
+}
+
+#root{
+    width:100%;
+    min-height:100vh;
+}
+
+/* ==================================
+        LINKS
+================================== */
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+/* ==================================
+        BUTTON
+================================== */
+
+button{
+    cursor:pointer;
+    font-family:inherit;
+}
+
+/* ==================================
+        INPUT
+================================== */
+
+input,
+textarea,
+select{
+    outline:none;
+    font-family:inherit;
+}
+
+/* ==================================
+        IMAGES
+================================== */
+
+img{
+    max-width:100%;
+    display:block;
+}
+
+/* ==================================
+        PAGE
+================================== */
+
+.page{
+    width:100%;
+    min-height:100vh;
+
+    overflow-y:auto;
+    overflow-x:hidden;
+}
+
+/* ==================================
+        CONTAINER
+================================== */
+
+.container{
+    width:100%;
+    max-width:1400px;
+    margin:auto;
+}
+
+/* ==================================
+        SCROLLBAR
+================================== */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+    background:#dfe6e9;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#2E7D32;
+    border-radius:20px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background:#1B5E20;
+}
+
+/* Firefox */
+
+*{
+    scrollbar-width:thin;
+    scrollbar-color:#2E7D32 #dfe6e9;
+}

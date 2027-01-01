@@ -1,0 +1,490 @@
+/* =========================================================
+   CROP RECOMMENDATION PAGE
+   ========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+/* =========================================================
+   MAIN PAGE
+   ========================================================= */
+
+.crop-page {
+  min-height: 100vh;
+  width: 100%;
+
+  padding: 45px 20px 70px;
+
+  /* Fixed agriculture background */
+  background-image:
+    linear-gradient(
+      rgba(5, 45, 30, 0.72),
+      rgba(5, 45, 30, 0.72)
+    ),
+    url("../assets/crop-bg.jpg");
+
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  font-family:
+    "Segoe UI",
+    Arial,
+    sans-serif;
+}
+
+
+/* =========================================================
+   MAIN CONTAINER
+   ========================================================= */
+
+.crop-box {
+  width: min(100%, 1050px);
+
+  margin: 0 auto;
+
+  padding: 42px 48px 48px;
+
+  background: rgba(7, 82, 55, 0.94);
+
+  border: 1px solid rgba(255, 255, 255, 0.18);
+
+  border-radius: 28px;
+
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.35);
+
+  backdrop-filter: blur(8px);
+
+  color: white;
+}
+
+
+/* =========================================================
+   BACK BUTTON
+   ========================================================= */
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 13px 24px;
+
+  margin-bottom: 28px;
+
+  border: none;
+  border-radius: 12px;
+
+  background: #2e8b35;
+
+  color: white;
+
+  font-size: 16px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: 0.25s ease;
+
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.back-btn:hover {
+  background: #24752b;
+  transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   HEADING
+   ========================================================= */
+
+.crop-box h1 {
+  margin: 0 0 10px;
+
+  font-size: clamp(30px, 4vw, 46px);
+
+  font-weight: 800;
+
+  color: white;
+
+  letter-spacing: -0.5px;
+}
+
+.crop-box > p {
+  margin: 0 0 25px;
+
+  font-size: 18px;
+
+  font-weight: 500;
+
+  color: rgba(255, 255, 255, 0.9);
+}
+
+
+/* =========================================================
+   FORM
+   ========================================================= */
+
+.crop-box form {
+  width: 100%;
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 18px;
+
+  margin-top: 10px;
+}
+
+
+/* =========================================================
+   INPUT FIELDS
+   ========================================================= */
+
+.crop-box input {
+  width: 100%;
+
+  height: 62px;
+
+  padding: 0 20px;
+
+  border: 2px solid rgba(255, 255, 255, 0.15);
+
+  border-radius: 13px;
+
+  outline: none;
+
+  background: rgba(255, 255, 255, 0.97);
+
+  color: #183b2b;
+
+  font-size: 17px;
+
+  font-weight: 500;
+
+  transition: 0.25s ease;
+}
+
+.crop-box input::placeholder {
+  color: #777;
+
+  font-weight: 500;
+}
+
+.crop-box input:focus {
+  border-color: #27d66b;
+
+  box-shadow:
+    0 0 0 4px rgba(39, 214, 107, 0.18);
+
+  transform: translateY(-1px);
+}
+
+
+/* Remove number input arrows */
+
+.crop-box input::-webkit-outer-spin-button,
+.crop-box input::-webkit-inner-spin-button {
+  margin: 0;
+}
+
+
+/* =========================================================
+   PREDICT BUTTON
+   ========================================================= */
+
+.predict-btn {
+  grid-column: 1 / -1;
+
+  width: 100%;
+
+  height: 64px;
+
+  margin-top: 8px;
+
+  border: none;
+
+  border-radius: 14px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #16d45b,
+      #08a94b
+    );
+
+  color: white;
+
+  font-size: 19px;
+
+  font-weight: 800;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.2);
+
+  transition: 0.25s ease;
+}
+
+.predict-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 14px 28px rgba(0, 0, 0, 0.28);
+
+  background:
+    linear-gradient(
+      135deg,
+      #20e968,
+      #0bb653
+    );
+}
+
+.predict-btn:disabled {
+  opacity: 0.7;
+
+  cursor: not-allowed;
+}
+
+
+/* =========================================================
+   CLEAR BUTTON
+   ========================================================= */
+
+.clear-btn {
+  grid-column: 1 / -1;
+
+  width: 100%;
+
+  height: 58px;
+
+  border: none;
+
+  border-radius: 14px;
+
+  background: #f4f6f5;
+
+  color: #26332d;
+
+  font-size: 17px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: 0.25s ease;
+}
+
+.clear-btn:hover {
+  background: #ffffff;
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+
+/* =========================================================
+   RESULT CARD
+   ========================================================= */
+
+.result {
+  width: 100%;
+
+  margin-top: 30px;
+
+  padding: 35px 30px;
+
+  background: rgba(255, 255, 255, 0.97);
+
+  border-radius: 22px;
+
+  text-align: center;
+
+  color: #175d39;
+
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, 0.2);
+
+  animation: resultAppear 0.4s ease;
+}
+
+.result h2 {
+  margin: 0 0 18px;
+
+  font-size: clamp(25px, 3vw, 34px);
+
+  color: #17643c;
+
+  font-weight: 800;
+}
+
+.result h1 {
+  margin: 0 0 18px;
+
+  font-size: clamp(32px, 5vw, 52px);
+
+  text-transform: capitalize;
+
+  color: #124d30;
+
+  font-weight: 900;
+}
+
+.result p {
+  margin: 0;
+
+  font-size: 17px;
+
+  line-height: 1.6;
+
+  color: #59635e;
+}
+
+
+/* =========================================================
+   RESULT ANIMATION
+   ========================================================= */
+
+@keyframes resultAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+
+.crop-page::-webkit-scrollbar {
+  width: 10px;
+}
+
+.crop-page::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.crop-page::-webkit-scrollbar-thumb {
+  background: #25a956;
+
+  border-radius: 10px;
+
+  border: 2px solid rgba(0, 0, 0, 0.15);
+}
+
+.crop-page::-webkit-scrollbar-thumb:hover {
+  background: #19c45a;
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 800px) {
+
+  .crop-page {
+    padding: 25px 15px 50px;
+  }
+
+  .crop-box {
+    padding: 30px 25px 35px;
+
+    border-radius: 22px;
+  }
+
+  .crop-box form {
+    grid-template-columns: 1fr;
+  }
+
+  .predict-btn,
+  .clear-btn {
+    grid-column: 1;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 500px) {
+
+  .crop-page {
+    padding: 15px 10px 40px;
+  }
+
+  .crop-box {
+    padding: 25px 18px 30px;
+
+    border-radius: 18px;
+  }
+
+  .back-btn {
+    width: 100%;
+
+    margin-bottom: 22px;
+  }
+
+  .crop-box h1 {
+    font-size: 30px;
+  }
+
+  .crop-box > p {
+    font-size: 16px;
+  }
+
+  .crop-box input {
+    height: 56px;
+
+    font-size: 16px;
+
+    padding: 0 16px;
+  }
+
+  .predict-btn {
+    height: 58px;
+
+    font-size: 17px;
+  }
+
+  .clear-btn {
+    height: 54px;
+  }
+
+  .result {
+    padding: 28px 18px;
+  }
+
+  .result p {
+    font-size: 15px;
+  }
+}

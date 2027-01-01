@@ -1,0 +1,781 @@
+/* =========================================================
+   SOIL ANALYSIS PAGE
+========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* =========================================================
+   PAGE
+========================================================= */
+
+.soil-page {
+  min-height: 100vh;
+  width: 100%;
+
+  position: relative;
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  padding: 30px;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  color: white;
+}
+
+/* =========================================================
+   MAIN CONTAINER
+========================================================= */
+
+.soil-container {
+  width: min(1100px, 95%);
+
+  margin: 0 auto;
+
+  background: rgba(3, 35, 22, 0.86);
+
+  border: 1px solid rgba(90, 220, 130, 0.35);
+
+  border-radius: 24px;
+
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  backdrop-filter: blur(12px);
+
+  overflow: hidden;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.soil-header {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding: 22px 28px;
+
+  background: linear-gradient(
+    135deg,
+    #087a38,
+    #0c9b49
+  );
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* =========================================================
+   BACK / CLEAR BUTTON
+========================================================= */
+
+.soil-back-btn {
+  border: none;
+
+  outline: none;
+
+  padding: 11px 18px;
+
+  border-radius: 10px;
+
+  background: rgba(255, 255, 255, 0.15);
+
+  color: white;
+
+  font-size: 15px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+}
+
+.soil-back-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   TITLE
+========================================================= */
+
+.soil-title {
+  text-align: center;
+
+  color: white;
+
+  flex: 1;
+}
+
+.soil-title h1 {
+  margin: 0;
+
+  font-size: 28px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.3px;
+}
+
+.soil-title p {
+  margin: 5px 0 0;
+
+  font-size: 14px;
+
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.soil-content {
+  padding: 30px;
+}
+
+/* =========================================================
+   INPUT CARD
+========================================================= */
+
+.soil-card {
+  max-width: 850px;
+
+  margin: 0 auto;
+
+  padding: 28px;
+
+  background: rgba(7, 55, 34, 0.88);
+
+  border: 1px solid rgba(102, 230, 139, 0.25);
+
+  border-radius: 20px;
+
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.3);
+
+  backdrop-filter: blur(10px);
+}
+
+.soil-card h2 {
+  margin: 0 0 8px;
+
+  color: #ffffff;
+
+  font-size: 24px;
+}
+
+.soil-card-description {
+  margin: 0 0 25px;
+
+  color: #bde8ca;
+
+  font-size: 14px;
+
+  line-height: 1.6;
+}
+
+/* =========================================================
+   FORM
+========================================================= */
+
+.soil-form {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 18px;
+}
+
+/* =========================================================
+   FORM GROUP
+========================================================= */
+
+.soil-form-group {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 8px;
+}
+
+.soil-form-group label {
+  color: #d9f7e2;
+
+  font-size: 14px;
+
+  font-weight: 600;
+}
+
+/* =========================================================
+   INPUT
+========================================================= */
+
+.soil-form-group input,
+.soil-form-group select {
+  width: 100%;
+
+  padding: 13px 14px;
+
+  border: 1px solid rgba(112, 226, 145, 0.3);
+
+  border-radius: 10px;
+
+  background: rgba(0, 30, 17, 0.75);
+
+  color: white;
+
+  font-size: 14px;
+
+  outline: none;
+
+  transition: all 0.25s ease;
+}
+
+.soil-form-group input::placeholder {
+  color: #8db49b;
+}
+
+.soil-form-group input:focus,
+.soil-form-group select:focus {
+  border-color: #43d56d;
+
+  box-shadow:
+    0 0 0 3px rgba(67, 213, 109, 0.12);
+
+  background: rgba(0, 40, 22, 0.9);
+}
+
+/* =========================================================
+   NUMBER INPUT ARROWS
+========================================================= */
+
+.soil-form-group input[type="number"] {
+  appearance: auto;
+}
+
+/* =========================================================
+   ANALYZE BUTTON
+========================================================= */
+
+.soil-analyze-btn {
+  grid-column: 1 / -1;
+
+  margin-top: 8px;
+
+  padding: 14px 24px;
+
+  border: none;
+
+  border-radius: 12px;
+
+  background: linear-gradient(
+    135deg,
+    #16a34a,
+    #22c55e
+  );
+
+  color: white;
+
+  font-size: 16px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 8px 20px rgba(34, 197, 94, 0.25);
+
+  transition: all 0.25s ease;
+}
+
+.soil-analyze-btn:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 12px 28px rgba(34, 197, 94, 0.35);
+}
+
+.soil-analyze-btn:active {
+  transform: translateY(0);
+}
+
+.soil-analyze-btn:disabled {
+  opacity: 0.6;
+
+  cursor: not-allowed;
+
+  transform: none;
+}
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+.soil-loading {
+  max-width: 850px;
+
+  margin: 25px auto 0;
+
+  padding: 25px;
+
+  text-align: center;
+
+  color: #8df5aa;
+
+  font-size: 16px;
+
+  background: rgba(5, 48, 29, 0.85);
+
+  border: 1px solid rgba(91, 220, 125, 0.25);
+
+  border-radius: 16px;
+
+  animation: loadingPulse 1.5s infinite;
+}
+
+@keyframes loadingPulse {
+  0% {
+    opacity: 0.6;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0.6;
+  }
+}
+
+/* =========================================================
+   RESULT
+========================================================= */
+
+.soil-result {
+  max-width: 1000px;
+
+  margin: 28px auto 0;
+
+  padding: 24px;
+
+  background: rgba(5, 48, 29, 0.92);
+
+  border: 1px solid rgba(91, 220, 125, 0.25);
+
+  border-radius: 18px;
+
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.3);
+}
+
+.soil-result h2 {
+  margin: 0 0 18px;
+
+  color: #7af29b;
+
+  font-size: 22px;
+}
+
+/* =========================================================
+   RESULT GRID
+========================================================= */
+
+.soil-result-grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 15px;
+
+  margin-top: 18px;
+}
+
+/* =========================================================
+   RESULT BOX
+========================================================= */
+
+.soil-result-box {
+  padding: 18px;
+
+  text-align: center;
+
+  background: rgba(255, 255, 255, 0.06);
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  border-radius: 14px;
+
+  transition: all 0.25s ease;
+}
+
+.soil-result-box:hover {
+  transform: translateY(-3px);
+
+  background: rgba(255, 255, 255, 0.09);
+
+  border-color: rgba(91, 220, 125, 0.3);
+}
+
+.soil-result-box .label {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: #9bcbaa;
+
+  font-size: 13px;
+}
+
+.soil-result-box .value {
+  display: block;
+
+  color: white;
+
+  font-size: 20px;
+
+  font-weight: 700;
+
+  word-break: break-word;
+}
+
+/* =========================================================
+   INFORMATION BOXES
+========================================================= */
+
+.soil-info-box {
+  margin-top: 18px;
+
+  padding: 18px;
+
+  background: rgba(255, 255, 255, 0.05);
+
+  border-left: 4px solid #4ade80;
+
+  border-radius: 10px;
+
+  color: #d8f5df;
+}
+
+.soil-info-box h3 {
+  margin: 0 0 8px;
+
+  color: #7af29b;
+
+  font-size: 16px;
+}
+
+.soil-info-box p {
+  margin: 0;
+
+  line-height: 1.7;
+
+  font-size: 14px;
+}
+
+.soil-info-box ul {
+  margin: 8px 0 0;
+
+  padding-left: 20px;
+}
+
+.soil-info-box li {
+  margin: 7px 0;
+
+  color: #d8f5df;
+
+  line-height: 1.5;
+}
+
+/* =========================================================
+   AI RECOMMENDATION
+========================================================= */
+
+.soil-recommendation {
+  margin-top: 20px;
+
+  padding: 20px;
+
+  border-left: 4px solid #35d66a;
+
+  border-radius: 10px;
+
+  background: rgba(46, 204, 113, 0.08);
+
+  color: #d8f5df;
+
+  line-height: 1.7;
+
+  box-shadow:
+    inset 0 0 20px rgba(46, 204, 113, 0.03);
+}
+
+.soil-recommendation h3 {
+  margin: 0 0 8px;
+
+  color: #7af29b;
+
+  font-size: 17px;
+}
+
+.soil-recommendation p {
+  margin: 0;
+
+  font-size: 14px;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.soil-footer {
+  padding: 22px;
+
+  text-align: center;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+  background: rgba(0, 20, 10, 0.35);
+
+  color: #bde8ca;
+}
+
+.soil-footer p {
+  margin: 0 0 5px;
+
+  font-size: 14px;
+
+  font-weight: 600;
+}
+
+.soil-footer span {
+  font-size: 12px;
+
+  color: #7fa88d;
+}
+
+/* =========================================================
+   SCROLLBAR
+========================================================= */
+
+html {
+  scrollbar-width: thin;
+
+  scrollbar-color: #22c55e rgba(0, 20, 10, 0.7);
+}
+
+.soil-page::-webkit-scrollbar {
+  width: 9px;
+}
+
+.soil-page::-webkit-scrollbar-track {
+  background: rgba(0, 20, 10, 0.7);
+}
+
+.soil-page::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    #16a34a,
+    #4ade80
+  );
+
+  border-radius: 20px;
+
+  border: 2px solid rgba(0, 20, 10, 0.7);
+}
+
+.soil-page::-webkit-scrollbar-thumb:hover {
+  background: #22c55e;
+}
+
+/* =========================================================
+   RESPONSIVE - TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+  .soil-page {
+    padding: 20px;
+  }
+
+  .soil-form {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .soil-result-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .soil-title h1 {
+    font-size: 24px;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE - MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+  .soil-page {
+    padding: 12px;
+
+    background-attachment: scroll;
+  }
+
+  .soil-container {
+    width: 100%;
+
+    border-radius: 18px;
+  }
+
+  .soil-header {
+    flex-direction: column;
+
+    gap: 15px;
+
+    padding: 18px;
+  }
+
+  .soil-title {
+    order: -1;
+
+    width: 100%;
+  }
+
+  .soil-title h1 {
+    font-size: 21px;
+  }
+
+  .soil-title p {
+    font-size: 12px;
+  }
+
+  .soil-content {
+    padding: 18px;
+  }
+
+  .soil-card {
+    padding: 20px;
+  }
+
+  .soil-form {
+    grid-template-columns: 1fr;
+
+    gap: 15px;
+  }
+
+  .soil-result-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .soil-analyze-btn {
+    grid-column: auto;
+  }
+
+  .soil-result {
+    padding: 18px;
+  }
+}
+
+/* =========================================================
+   VERY SMALL SCREEN
+========================================================= */
+
+@media (max-width: 400px) {
+
+  .soil-result-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .soil-title h1 {
+    font-size: 19px;
+  }
+
+  .soil-card {
+    padding: 16px;
+  }
+
+  .soil-content {
+    padding: 12px;
+  }
+
+  .soil-result-box .value {
+    font-size: 18px;
+  }
+}/* =========================================================
+   FIX CROP NAME INPUT WHITE BACKGROUND
+========================================================= */
+
+.soil-form-group input[type="text"] {
+  width: 100% !important;
+
+  padding: 13px 14px !important;
+
+  background: rgba(0, 30, 17, 0.75) !important;
+
+  color: #ffffff !important;
+
+  border: 1px solid rgba(112, 226, 145, 0.3) !important;
+
+  border-radius: 10px !important;
+
+  outline: none !important;
+
+  font-size: 14px !important;
+
+  box-shadow: none !important;
+}
+
+.soil-form-group input[type="text"]:focus {
+  background: rgba(0, 40, 22, 0.9) !important;
+
+  color: #ffffff !important;
+
+  border-color: #43d56d !important;
+
+  box-shadow:
+    0 0 0 3px rgba(67, 213, 109, 0.12) !important;
+}
+
+/* Chrome Autofill Fix */
+
+.soil-form-group input[type="text"]:-webkit-autofill,
+.soil-form-group input[type="text"]:-webkit-autofill:hover,
+.soil-form-group input[type="text"]:-webkit-autofill:focus {
+  -webkit-text-fill-color: #ffffff !important;
+
+  -webkit-box-shadow:
+    0 0 0 1000px rgba(0, 30, 17, 0.75) inset !important;
+
+  box-shadow:
+    0 0 0 1000px rgba(0, 30, 17, 0.75) inset !important;
+
+  background-color: rgba(0, 30, 17, 0.75) !important;
+
+  transition:
+    background-color 9999s ease-in-out 0s;
+}

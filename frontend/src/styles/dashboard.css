@@ -1,0 +1,982 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+
+/* =====================================================
+   DASHBOARD PAGE
+===================================================== */
+
+.dashboard-page {
+  width: 100%;
+  min-height: 100vh;
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  overflow-x: hidden;
+}
+
+
+/* =====================================================
+   OVERLAY
+===================================================== */
+
+.dashboard-overlay {
+  width: 100%;
+  min-height: 100vh;
+
+  background: rgba(0, 0, 0, 0.35);
+
+  display: flex;
+}
+
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+.dashboard-sidebar {
+  width: 270px;
+  height: 100vh;
+
+  position: fixed;
+  left: 0;
+  top: 0;
+
+  z-index: 1000;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 22px 15px;
+
+  background: rgba(0, 40, 20, 0.82);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
+
+  transition: 0.3s ease;
+
+  overflow-y: auto;
+}
+
+.dashboard-sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.dashboard-sidebar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+}
+
+
+/* =====================================================
+   SIDEBAR LOGO
+===================================================== */
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 8px 10px 22px;
+
+  color: white;
+}
+
+.logo-circle {
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(255, 255, 255, 0.15);
+
+  border-radius: 50%;
+
+  font-size: 27px;
+}
+
+.sidebar-logo h2 {
+  font-size: 21px;
+}
+
+.sidebar-logo span {
+  font-size: 13px;
+  color: #b9f6ca;
+}
+
+
+/* =====================================================
+   SIDEBAR USER
+===================================================== */
+
+.sidebar-user {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 14px;
+
+  margin-bottom: 15px;
+
+  border-radius: 15px;
+
+  background: rgba(255, 255, 255, 0.12);
+
+  color: white;
+}
+
+.sidebar-photo {
+  width: 50px;
+  height: 50px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  overflow: hidden;
+
+  border: 2px solid rgba(255, 255, 255, 0.7);
+}
+
+.sidebar-photo img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+.sidebar-user-info {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-user-info strong {
+  font-size: 15px;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-user-info small {
+  font-size: 11px;
+
+  color: #d0f8d8;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+/* =====================================================
+   MENU
+===================================================== */
+
+.dashboard-menu {
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+
+  flex: 1;
+}
+
+.dashboard-menu a {
+  min-height: 48px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 13px;
+
+  padding: 12px 14px;
+
+  border-radius: 11px;
+
+  color: #e9fff0;
+
+  text-decoration: none;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  transition: 0.25s ease;
+}
+
+.dashboard-menu a svg {
+  width: 20px;
+  min-width: 20px;
+
+  font-size: 18px;
+}
+
+.dashboard-menu a:hover {
+  background: rgba(255, 255, 255, 0.16);
+
+  transform: translateX(4px);
+}
+
+.dashboard-menu a.active {
+  background: linear-gradient(
+    135deg,
+    #43a047,
+    #1b5e20
+  );
+
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+
+/* =====================================================
+   LOGOUT
+===================================================== */
+
+.logout-btn {
+  width: 100%;
+
+  margin-top: 15px;
+
+  padding: 13px;
+
+  border: none;
+
+  border-radius: 11px;
+
+  background: rgba(244, 67, 54, 0.85);
+
+  color: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  font-size: 15px;
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.logout-btn:hover {
+  background: #d32f2f;
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.3);
+}
+
+
+/* =====================================================
+   MAIN CONTENT
+===================================================== */
+
+.dashboard-main {
+  width: 100%;
+
+  min-height: 100vh;
+
+  margin-left: 0;
+
+  padding: 25px 30px 40px;
+
+  transition: 0.3s ease;
+}
+
+.dashboard-main.sidebar-visible {
+  margin-left: 270px;
+}
+
+
+/* =====================================================
+   TOP BAR
+===================================================== */
+
+.dashboard-topbar {
+  min-height: 75px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 18px;
+
+  margin-bottom: 25px;
+
+  padding: 15px 20px;
+
+  border-radius: 18px;
+
+  background: rgba(255, 255, 255, 0.15);
+
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+
+/* =====================================================
+   MENU TOGGLE
+===================================================== */
+
+.menu-toggle {
+  width: 45px;
+  height: 45px;
+
+  flex-shrink: 0;
+
+  border: none;
+
+  border-radius: 10px;
+
+  background: rgba(255, 255, 255, 0.15);
+
+  color: white;
+
+  font-size: 20px;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.menu-toggle:hover {
+  background: rgba(255, 255, 255, 0.25);
+
+  transform: rotate(5deg);
+}
+
+
+/* =====================================================
+   TITLE
+===================================================== */
+
+.topbar-title {
+  flex: 1;
+}
+
+.topbar-title h1 {
+  color: white;
+
+  font-size: 25px;
+
+  margin-bottom: 3px;
+}
+
+.topbar-title p {
+  color: #e0f2e9;
+
+  font-size: 14px;
+}
+
+
+/* =====================================================
+   TOP PROFILE
+===================================================== */
+
+.top-profile {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 7px 12px;
+
+  border-radius: 12px;
+
+  text-decoration: none;
+
+  background: rgba(255, 255, 255, 0.12);
+
+  color: white;
+
+  transition: 0.3s;
+}
+
+.top-profile:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.top-profile img {
+  width: 43px;
+  height: 43px;
+
+  border-radius: 50%;
+
+  object-fit: cover;
+
+  border: 2px solid white;
+}
+
+.top-profile div {
+  display: flex;
+  flex-direction: column;
+}
+
+.top-profile strong {
+  font-size: 14px;
+}
+
+.top-profile small {
+  font-size: 11px;
+  color: #d6f5dc;
+}
+
+
+/* =====================================================
+   WELCOME CARD
+===================================================== */
+
+.welcome-card {
+  min-height: 190px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 30px 35px;
+
+  margin-bottom: 30px;
+
+  border-radius: 22px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(27, 94, 32, 0.88),
+      rgba(46, 125, 50, 0.65)
+    );
+
+  backdrop-filter: blur(10px);
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, 0.25);
+
+  color: white;
+
+  overflow: hidden;
+}
+
+.welcome-label {
+  font-size: 12px;
+
+  letter-spacing: 2px;
+
+  color: #c8e6c9;
+
+  font-weight: bold;
+}
+
+.welcome-card h2 {
+  font-size: 34px;
+
+  margin: 10px 0;
+}
+
+.welcome-card p {
+  max-width: 650px;
+
+  color: #e8f5e9;
+
+  line-height: 1.6;
+
+  font-size: 16px;
+}
+
+.welcome-icon {
+  font-size: 100px;
+
+  opacity: 0.9;
+
+  animation: floating 3s ease-in-out infinite;
+}
+
+
+/* =====================================================
+   SECTION
+===================================================== */
+
+.dashboard-section {
+  margin-bottom: 30px;
+}
+
+.section-heading {
+  margin-bottom: 18px;
+
+  color: white;
+}
+
+.section-heading h2 {
+  font-size: 25px;
+
+  margin-bottom: 4px;
+}
+
+.section-heading p {
+  color: #e1f5e5;
+
+  font-size: 14px;
+}
+
+
+/* =====================================================
+   FEATURE GRID
+===================================================== */
+
+.feature-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 18px;
+}
+
+
+/* =====================================================
+   FEATURE CARD
+===================================================== */
+
+.feature-card {
+  min-height: 220px;
+
+  padding: 22px;
+
+  display: flex;
+  flex-direction: column;
+
+  border-radius: 18px;
+
+  text-decoration: none;
+
+  background: rgba(255, 255, 255, 0.15);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.18);
+
+  transition: 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+
+  background: rgba(255, 255, 255, 0.23);
+
+  box-shadow:
+    0 18px 35px rgba(0, 0, 0, 0.3);
+}
+
+.feature-icon {
+  width: 55px;
+  height: 55px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 15px;
+
+  margin-bottom: 17px;
+
+  color: white;
+
+  font-size: 25px;
+}
+
+.crop-icon {
+  background: #43a047;
+}
+
+.disease-icon {
+  background: #66bb6a;
+}
+
+.pest-icon {
+  background: #8d6e63;
+}
+
+.weather-icon {
+  background: #2196f3;
+}
+
+.fertilizer-icon {
+  background: #9c27b0;
+}
+
+.soil-icon {
+  background: #795548;
+}
+
+.market-icon {
+  background: #00897b;
+}
+
+.chatbot-icon {
+  background: #1565c0;
+}
+
+.feature-card h3 {
+  color: white;
+
+  font-size: 18px;
+
+  margin-bottom: 10px;
+}
+
+.feature-card p {
+  color: #edf8ef;
+
+  font-size: 13px;
+
+  line-height: 1.55;
+
+  flex: 1;
+}
+
+.feature-card > span {
+  margin-top: 15px;
+
+  color: #b9f6ca;
+
+  font-weight: bold;
+
+  font-size: 13px;
+}
+
+
+/* Pest card */
+
+.pest-feature {
+  border-color: rgba(255, 193, 7, 0.35);
+}
+
+
+/* =====================================================
+   TIPS
+===================================================== */
+
+.tips-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 18px;
+}
+
+.tip-card {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 15px;
+
+  padding: 20px;
+
+  border-radius: 16px;
+
+  background: rgba(255, 255, 255, 0.13);
+
+  backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(255, 255, 255, 0.18);
+
+  color: white;
+
+  transition: 0.3s;
+}
+
+.tip-card:hover {
+  transform: translateY(-5px);
+
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.tip-card > span {
+  font-size: 30px;
+}
+
+.tip-card h3 {
+  font-size: 16px;
+
+  margin-bottom: 7px;
+}
+
+.tip-card p {
+  font-size: 12px;
+
+  line-height: 1.5;
+
+  color: #e8f5e9;
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.dashboard-footer {
+  margin-top: 40px;
+
+  padding: 22px;
+
+  text-align: center;
+
+  border-top:
+    1px solid rgba(255, 255, 255, 0.2);
+
+  color: white;
+}
+
+.dashboard-footer p {
+  font-size: 14px;
+
+  margin-bottom: 5px;
+}
+
+.dashboard-footer span {
+  font-size: 12px;
+
+  color: #d5ead8;
+}
+
+
+/* =====================================================
+   ANIMATION
+===================================================== */
+
+@keyframes floating {
+
+  0% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+
+}
+
+
+/* =====================================================
+   LARGE SCREEN
+===================================================== */
+
+@media (max-width: 1200px) {
+
+  .feature-grid {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+  .tips-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 900px) {
+
+  .dashboard-sidebar {
+    width: 250px;
+  }
+
+  .dashboard-main.sidebar-visible {
+    margin-left: 250px;
+  }
+
+  .feature-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .welcome-card h2 {
+    font-size: 28px;
+  }
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 768px) {
+
+  .dashboard-sidebar {
+    transform: translateX(-100%);
+  }
+
+  .dashboard-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .dashboard-main,
+  .dashboard-main.sidebar-visible {
+    margin-left: 0;
+
+    padding: 15px;
+  }
+
+  .dashboard-topbar {
+    padding: 12px;
+
+    min-height: 65px;
+  }
+
+  .topbar-title h1 {
+    font-size: 18px;
+  }
+
+  .topbar-title p {
+    font-size: 12px;
+  }
+
+  .top-profile {
+    padding: 5px;
+  }
+
+  .top-profile div {
+    display: none;
+  }
+
+  .welcome-card {
+    padding: 25px;
+
+    min-height: 170px;
+  }
+
+  .welcome-card h2 {
+    font-size: 25px;
+  }
+
+  .welcome-card p {
+    font-size: 13px;
+  }
+
+  .welcome-icon {
+    font-size: 65px;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tips-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 480px) {
+
+  .dashboard-main {
+    padding: 10px;
+  }
+
+  .dashboard-topbar {
+    gap: 10px;
+  }
+
+  .menu-toggle {
+    width: 40px;
+    height: 40px;
+  }
+
+  .topbar-title h1 {
+    font-size: 15px;
+  }
+
+  .topbar-title p {
+    display: none;
+  }
+
+  .top-profile img {
+    width: 38px;
+    height: 38px;
+  }
+
+  .welcome-card {
+    padding: 20px;
+  }
+
+  .welcome-card h2 {
+    font-size: 21px;
+  }
+
+  .welcome-icon {
+    display: none;
+  }
+
+  .feature-card {
+    min-height: 190px;
+  }
+/* =====================================================
+   PROFIT ADVISOR
+===================================================== */
+
+.profit-icon {
+    background: #e8f7ed;
+    color: #249348;
+}
+
+.profit-feature:hover {
+    border-color: #249348;
+}
+}

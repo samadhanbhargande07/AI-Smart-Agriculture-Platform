@@ -1,0 +1,784 @@
+* {
+  box-sizing: border-box;
+}
+
+.profit-page {
+  width: 100%;
+  height: 100vh;
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  overflow: hidden;
+
+  font-family: "Segoe UI", sans-serif;
+}
+
+.profit-overlay {
+  width: 100%;
+  height: 100vh;
+
+  display: flex;
+
+  background: rgba(0, 0, 0, 0.38);
+}
+
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+.profit-sidebar {
+  width: 270px;
+  height: 100vh;
+
+  flex-shrink: 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  padding: 25px 15px;
+
+  background: rgba(0, 0, 0, 0.68);
+
+  backdrop-filter: blur(18px);
+
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
+
+  overflow-y: auto;
+}
+
+.profit-sidebar::-webkit-scrollbar {
+  width: 7px;
+}
+
+.profit-sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.profit-sidebar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+}
+
+
+/* =====================================================
+   LOGO
+===================================================== */
+
+.profit-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: white;
+
+  margin-bottom: 30px;
+}
+
+.profit-logo > svg {
+  font-size: 38px;
+  color: #55e889;
+}
+
+.profit-logo h2 {
+  margin: 0;
+
+  font-size: 21px;
+}
+
+.profit-logo h3 {
+  margin: 0;
+
+  font-size: 14px;
+
+  color: #55e889;
+}
+
+.profit-logo p {
+  margin: 2px 0 0;
+
+  font-size: 10px;
+
+  letter-spacing: 3px;
+
+  color: #ddd;
+}
+
+
+/* =====================================================
+   MENU
+===================================================== */
+
+.profit-sidebar ul {
+  list-style: none;
+
+  padding: 0;
+  margin: 0;
+}
+
+.profit-sidebar li {
+  margin-bottom: 7px;
+}
+
+.profit-sidebar li a {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 13px 12px;
+
+  color: #ddd;
+
+  text-decoration: none;
+
+  border-radius: 10px;
+
+  font-size: 14px;
+
+  transition: 0.3s;
+}
+
+.profit-sidebar li a svg {
+  min-width: 18px;
+}
+
+.profit-sidebar li a:hover,
+.profit-sidebar li.active a {
+  background: rgba(75, 220, 125, 0.2);
+
+  color: #62ef91;
+
+  transform: translateX(4px);
+}
+
+
+/* =====================================================
+   LOGOUT
+===================================================== */
+
+.profit-logout {
+  width: 100%;
+
+  padding: 13px;
+
+  border: none;
+
+  border-radius: 10px;
+
+  background: rgba(255, 70, 70, 0.18);
+
+  color: white;
+
+  font-size: 15px;
+
+  cursor: pointer;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 10px;
+
+  transition: 0.3s;
+}
+
+.profit-logout:hover {
+  background: rgba(255, 70, 70, 0.35);
+}
+
+
+/* =====================================================
+   MAIN
+===================================================== */
+
+.profit-main {
+  flex: 1;
+
+  height: 100vh;
+
+  overflow-y: auto;
+
+  overflow-x: hidden;
+
+  padding: 20px 30px;
+}
+
+.profit-main::-webkit-scrollbar {
+  width: 10px;
+}
+
+.profit-main::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.profit-main::-webkit-scrollbar-thumb {
+  background: #38d879;
+
+  border-radius: 20px;
+}
+
+
+/* =====================================================
+   TOPBAR
+===================================================== */
+
+.profit-topbar {
+  height: 65px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  margin-bottom: 20px;
+}
+
+.back-button {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  color: white;
+
+  text-decoration: none;
+
+  padding: 10px 15px;
+
+  border-radius: 10px;
+
+  background: rgba(255, 255, 255, 0.14);
+
+  transition: 0.3s;
+}
+
+.back-button:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+
+.profit-profile {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  text-decoration: none;
+
+  color: white;
+}
+
+.profit-profile img,
+.profit-profile svg {
+  width: 44px;
+
+  height: 44px;
+
+  border-radius: 50%;
+
+  object-fit: cover;
+
+  font-size: 44px;
+}
+
+.profit-profile h4 {
+  margin: 0;
+
+  font-size: 15px;
+}
+
+.profit-profile p {
+  margin: 3px 0 0;
+
+  color: #bbb;
+
+  font-size: 12px;
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.profit-header {
+  display: flex;
+
+  align-items: center;
+
+  gap: 18px;
+
+  padding: 25px;
+
+  margin-bottom: 25px;
+
+  border-radius: 18px;
+
+  background: rgba(255, 255, 255, 0.13);
+
+  backdrop-filter: blur(15px);
+
+  border: 1px solid rgba(255, 255, 255, 0.18);
+
+  color: white;
+}
+
+.profit-header > svg {
+  font-size: 45px;
+
+  color: #54e687;
+}
+
+.profit-header h1 {
+  margin: 0 0 5px;
+
+  font-size: 32px;
+}
+
+.profit-header p {
+  margin: 0;
+
+  color: #ddd;
+}
+
+
+/* =====================================================
+   FORM CARD
+===================================================== */
+
+.profit-form-card {
+  padding: 30px;
+
+  border-radius: 20px;
+
+  background: rgba(255, 255, 255, 0.14);
+
+  backdrop-filter: blur(18px);
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+
+  color: white;
+}
+
+.profit-form-card h2 {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  margin-top: 0;
+
+  margin-bottom: 25px;
+}
+
+.profit-form-card h2 svg {
+  color: #58e98a;
+}
+
+
+/* =====================================================
+   SECTION TITLE
+===================================================== */
+
+.section-title {
+  margin: 25px 0 15px;
+
+  padding-bottom: 10px;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+
+  font-size: 18px;
+
+  font-weight: bold;
+
+  color: #7df5a2;
+}
+
+
+/* =====================================================
+   FORM GRID
+===================================================== */
+
+.form-grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 7px;
+}
+
+.field label {
+  color: #eee;
+
+  font-size: 13px;
+
+  font-weight: 600;
+}
+
+.field input {
+  width: 100%;
+
+  padding: 13px 14px;
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+
+  outline: none;
+
+  border-radius: 10px;
+
+  background: rgba(255, 255, 255, 0.92);
+
+  color: #222;
+
+  font-size: 14px;
+}
+
+.field input:focus {
+  border-color: #54e687;
+
+  box-shadow: 0 0 10px rgba(84, 230, 135, 0.35);
+}
+
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+.form-buttons {
+  display: flex;
+
+  gap: 15px;
+
+  margin-top: 30px;
+}
+
+.calculate-btn,
+.reset-btn {
+  border: none;
+
+  border-radius: 10px;
+
+  padding: 14px 22px;
+
+  font-size: 15px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  transition: 0.3s;
+}
+
+.calculate-btn {
+  background: linear-gradient(
+    135deg,
+    #32d66f,
+    #159447
+  );
+
+  color: white;
+}
+
+.calculate-btn:hover {
+  transform: translateY(-3px);
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.reset-btn {
+  background: rgba(255, 255, 255, 0.18);
+
+  color: white;
+}
+
+.reset-btn:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+
+/* =====================================================
+   RESULT
+===================================================== */
+
+.result-section {
+  margin-top: 30px;
+}
+
+.result-title {
+  color: white;
+
+  margin-bottom: 18px;
+}
+
+.result-title h2 {
+  margin: 0;
+}
+
+.result-title p {
+  margin: 5px 0;
+
+  color: #ddd;
+}
+
+
+/* =====================================================
+   RESULT GRID
+===================================================== */
+
+.result-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 18px;
+}
+
+.result-card {
+  padding: 22px;
+
+  border-radius: 17px;
+
+  background: rgba(255, 255, 255, 0.15);
+
+  backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  color: white;
+
+  text-align: center;
+}
+
+.result-card span {
+  display: block;
+
+  font-size: 14px;
+
+  color: #ddd;
+}
+
+.result-card strong {
+  display: block;
+
+  margin: 10px 0;
+
+  font-size: 27px;
+
+  color: #7df5a2;
+}
+
+.result-card small {
+  color: #bbb;
+}
+
+.result-card.profit {
+  background: rgba(39, 190, 91, 0.25);
+
+  border-color: rgba(80, 240, 130, 0.5);
+}
+
+
+/* =====================================================
+   SUMMARY
+===================================================== */
+
+.summary-card {
+  margin-top: 22px;
+
+  padding: 25px;
+
+  border-radius: 18px;
+
+  background: rgba(255, 255, 255, 0.14);
+
+  backdrop-filter: blur(15px);
+
+  color: white;
+}
+
+.summary-card h2 {
+  margin-top: 0;
+}
+
+.summary-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 20px;
+}
+
+.summary-grid div {
+  padding: 18px;
+
+  border-radius: 12px;
+
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.summary-grid span {
+  display: block;
+
+  color: #bbb;
+
+  margin-bottom: 7px;
+}
+
+.summary-grid strong {
+  font-size: 18px;
+}
+
+.ai-advice {
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+
+  margin-top: 20px;
+
+  padding: 18px;
+
+  border-radius: 12px;
+
+  background: rgba(60, 210, 110, 0.16);
+
+  border: 1px solid rgba(80, 230, 130, 0.3);
+}
+
+.ai-advice svg {
+  min-width: 28px;
+
+  font-size: 28px;
+
+  color: #61ed91;
+}
+
+.ai-advice p {
+  margin: 0;
+
+  line-height: 1.6;
+}
+
+
+/* =====================================================
+   FORMULA
+===================================================== */
+
+.formula-card {
+  margin-top: 22px;
+
+  padding: 22px;
+
+  border-radius: 18px;
+
+  background: rgba(0, 0, 0, 0.25);
+
+  color: white;
+}
+
+.formula-card h2 {
+  margin-top: 0;
+}
+
+.formula-card p {
+  color: #ddd;
+
+  line-height: 1.7;
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.profit-footer {
+  text-align: center;
+
+  padding: 25px;
+
+  margin-top: 30px;
+
+  color: #ddd;
+
+  font-size: 13px;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 1200px) {
+
+  .form-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+@media (max-width: 900px) {
+
+  .profit-sidebar {
+    width: 220px;
+  }
+
+  .result-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 650px) {
+
+  .profit-sidebar {
+    display: none;
+  }
+
+  .profit-main {
+    padding: 15px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .result-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profit-header h1 {
+    font-size: 24px;
+  }
+
+}

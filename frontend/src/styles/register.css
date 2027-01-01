@@ -1,0 +1,715 @@
+/* ==========================================
+        RESET
+========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+html,
+body,
+#root{
+    width:100%;
+    height:100%;
+}
+
+body{
+    overflow:hidden;
+}
+
+/* ==========================================
+        REGISTER PAGE
+========================================== */
+
+.register-page{
+
+    width:100%;
+    height:100vh;
+
+    display:flex;
+    justify-content:space-evenly;
+    align-items:flex-start;
+
+    padding:40px;
+
+    background-image:
+    linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)),
+    url("../assets/register-bg.jpg");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+
+    overflow-y:auto;
+    overflow-x:hidden;
+
+    position:relative;
+
+}
+
+/* ==========================================
+      PAGE SCROLLBAR
+========================================== */
+
+.register-page::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+.register-page::-webkit-scrollbar-track{
+
+    background:rgba(255,255,255,.10);
+
+}
+
+.register-page::-webkit-scrollbar-thumb{
+
+    background:#2E7D32;
+
+    border-radius:20px;
+
+}
+
+.register-page::-webkit-scrollbar-thumb:hover{
+
+    background:#1B5E20;
+
+}
+
+/* Firefox */
+
+.register-page{
+
+    scrollbar-width:thin;
+
+    scrollbar-color:#2E7D32 transparent;
+
+}
+
+/* ==========================================
+      FLOATING LEAVES
+========================================== */
+
+.register-page::before{
+
+    content:"🌿";
+
+    position:absolute;
+
+    top:8%;
+    left:5%;
+
+    font-size:45px;
+
+    animation:leaf1 8s linear infinite;
+
+}
+
+.register-page::after{
+
+    content:"🍃";
+
+    position:absolute;
+
+    top:15%;
+    right:8%;
+
+    font-size:40px;
+
+    animation:leaf2 10s linear infinite;
+
+}
+
+@keyframes leaf1{
+
+0%{
+transform:translateY(0) rotate(0deg);
+}
+
+50%{
+transform:translateY(25px) rotate(20deg);
+}
+
+100%{
+transform:translateY(0) rotate(0deg);
+}
+
+}
+
+@keyframes leaf2{
+
+0%{
+transform:translateY(0) rotate(0deg);
+}
+
+50%{
+transform:translateY(-25px) rotate(-20deg);
+}
+
+100%{
+transform:translateY(0) rotate(0deg);
+}
+
+}
+
+/* ==========================================
+        LEFT CONTENT
+========================================== */
+
+.left-content{
+
+    width:46%;
+
+    color:white;
+
+    padding-top:30px;
+
+    animation:slideLeft .8s;
+
+}
+
+.left-content h1{
+
+    font-size:56px;
+
+    margin-bottom:20px;
+
+    text-shadow:3px 3px 12px black;
+
+}
+
+.left-content p{
+
+    font-size:22px;
+
+    line-height:1.8;
+
+    margin-bottom:35px;
+
+    text-shadow:2px 2px 10px black;
+
+}
+
+/* ==========================================
+        FEATURES
+========================================== */
+
+.feature-box{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+.feature{
+
+    padding:18px 25px;
+
+    border-radius:15px;
+
+    background:rgba(255,255,255,.15);
+
+    backdrop-filter:blur(10px);
+
+    border:1px solid rgba(255,255,255,.2);
+
+    color:white;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+    transition:.35s;
+
+    cursor:pointer;
+
+}
+
+.feature:hover{
+
+    transform:translateX(12px);
+
+    background:#2E7D32;
+
+}
+
+@keyframes slideLeft{
+
+from{
+
+opacity:0;
+transform:translateX(-70px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateX(0);
+
+}
+
+}
+/* ==========================================
+        REGISTER CARD
+========================================== */
+
+.register-card{
+
+    width:430px;
+
+    margin:40px 0;
+
+    padding:40px;
+
+    border-radius:25px;
+
+    background:rgba(255,255,255,.18);
+
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.25);
+
+    box-shadow:0 15px 35px rgba(0,0,0,.35);
+
+    text-align:center;
+
+    animation:zoomIn .8s;
+
+}
+
+.register-logo{
+
+    width:90px;
+    height:90px;
+
+    object-fit:contain;
+
+    display:block;
+
+    margin:0 auto 15px;
+
+}
+
+.register-card h2{
+
+    color:white;
+
+    font-size:34px;
+
+    margin-bottom:10px;
+
+}
+
+.register-subtitle{
+
+    color:#eee;
+
+    margin-bottom:25px;
+
+    font-size:18px;
+
+}
+
+@keyframes zoomIn{
+
+from{
+
+opacity:0;
+transform:scale(.8);
+
+}
+
+to{
+
+opacity:1;
+transform:scale(1);
+
+}
+
+}
+
+/* ==========================================
+        INPUT BOX
+========================================== */
+
+.input-box{
+
+    position:relative;
+
+    width:100%;
+
+    margin-bottom:18px;
+
+}
+
+.input-box input{
+
+    width:100%;
+
+    padding:15px 50px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:12px;
+
+    background:rgba(255,255,255,.95);
+
+    font-size:16px;
+
+    transition:.3s;
+
+}
+
+.input-box input:focus{
+
+    border:2px solid #4CAF50;
+
+    box-shadow:0 0 15px rgba(76,175,80,.35);
+
+}
+
+.input-icon{
+
+    position:absolute;
+
+    left:18px;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    color:#2E7D32;
+
+    font-size:18px;
+
+}
+
+.eye{
+
+    position:absolute;
+
+    right:18px;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    color:#2E7D32;
+
+    cursor:pointer;
+
+}
+
+/* ==========================================
+        BUTTON
+========================================== */
+
+.register-btn{
+
+    width:100%;
+
+    padding:15px;
+
+    margin-top:10px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:linear-gradient(135deg,#43A047,#1B5E20);
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+}
+
+.register-btn:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0 10px 25px rgba(0,0,0,.35);
+
+}
+
+/* ==========================================
+        LOGIN LINK
+========================================== */
+
+.login-link{
+
+    margin-top:20px;
+
+    color:white;
+
+    text-align:center;
+
+}
+
+.login-link a{
+
+    color:#90EE90;
+
+    text-decoration:none;
+
+    font-weight:bold;
+
+    margin-left:5px;
+
+}
+
+.login-link a:hover{
+
+    text-decoration:underline;
+
+}
+/* ==========================================
+        FOOTER
+========================================== */
+
+.register-footer{
+
+    margin-top:25px;
+
+    text-align:center;
+
+    color:white;
+
+}
+
+.social-icons{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:18px;
+
+    margin-bottom:18px;
+
+}
+
+.social-icons svg{
+
+    width:45px;
+    height:45px;
+
+    padding:10px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.20);
+
+    color:white;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+}
+
+.social-icons svg:hover{
+
+    background:#2E7D32;
+
+    transform:translateY(-5px);
+
+}
+
+.register-footer p{
+
+    font-size:15px;
+
+    line-height:1.7;
+
+}
+
+.register-footer span{
+
+    color:#90EE90;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+}
+
+.register-footer small{
+
+    display:block;
+
+    margin-top:15px;
+
+    color:#ddd;
+
+    font-size:14px;
+
+}
+
+/* ==========================================
+        CARD HOVER
+========================================== */
+
+.register-card:hover{
+
+    transform:translateY(-6px);
+
+    transition:.35s;
+
+}
+
+/* ==========================================
+        RESPONSIVE
+========================================== */
+
+@media(max-width:992px){
+
+.register-page{
+
+    flex-direction:column;
+
+    justify-content:flex-start;
+
+    align-items:center;
+
+    padding:30px;
+
+}
+
+.left-content{
+
+    width:100%;
+
+    text-align:center;
+
+    margin-bottom:35px;
+
+}
+
+.left-content h1{
+
+    font-size:42px;
+
+}
+
+.left-content p{
+
+    font-size:18px;
+
+}
+
+.register-card{
+
+    width:100%;
+
+    max-width:430px;
+
+    margin-top:20px;
+
+}
+
+}
+
+@media(max-width:576px){
+
+.register-page{
+
+    padding:20px;
+
+}
+
+.left-content{
+
+    display:none;
+
+}
+
+.register-card{
+
+    width:100%;
+
+    padding:30px 20px;
+
+}
+
+.register-logo{
+
+    width:75px;
+
+    height:75px;
+
+}
+
+.register-card h2{
+
+    font-size:28px;
+
+}
+
+.register-subtitle{
+
+    font-size:16px;
+
+}
+
+.input-box input{
+
+    padding:14px 45px;
+
+    font-size:15px;
+
+}
+
+.register-btn{
+
+    padding:14px;
+
+    font-size:16px;
+
+}
+
+}
+
+/* ==========================================
+        ANIMATIONS
+========================================== */
+
+@keyframes float{
+
+0%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-8px);
+}
+
+100%{
+transform:translateY(0);
+}
+
+}
+
+.register-logo{
+
+    animation:float 3s ease-in-out infinite;
+
+}
